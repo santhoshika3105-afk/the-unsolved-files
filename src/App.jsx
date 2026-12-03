@@ -18,7 +18,15 @@ const [connections, setConnections] = useState([])
 const [emailAnswer, setEmailAnswer] = useState('')
 const [emailSubmitted, setEmailSubmitted] = useState(false)
 const [emailInspected, setEmailInspected] = useState(false)
+const [inspectedEvidence, setInspectedEvidence] = useState([])
 const [score, setScore] = useState(0)
+const [scoreBreakdown, setScoreBreakdown] = useState({
+  evidence: 0,
+  email: 0,
+  connections: 0,
+  report: 0,
+})
+const [reportFeedback, setReportFeedback] = useState([])
 const [emailScored, setEmailScored] = useState(false)
 const [verdictAnswer, setVerdictAnswer] = useState('')
 const [verdictSubmitted, setVerdictSubmitted] = useState(false)
@@ -163,7 +171,12 @@ function connectEvidence(id) {
 
           <div className="evidence-list">
             {evidence.map((item) => (
-              <button className={`evidence-row ${selected === item.id ? 'selected' : ''}`} key={item.id} onClick={() => setSelected(selected === item.id ? null : item.id)}>
+              <button className={`evidence-row ${selected === item.id ? 'selected' : ''}`} key={item.id} onClick={() => {
+                  setSelected(selected === item.id ? null : item.id)
+                  if (!inspectedEvidence.includes(item.id)) {
+                    setInspectedEvidence(previous => [...previous, item.id])
+                  }
+                }}>
                 <span className="evidence-id">{item.id}</span>
                 <span className="evidence-type">{item.type}</span>
                 <strong>{item.title}</strong>
@@ -422,9 +435,45 @@ function connectEvidence(id) {
       className="verdict-submit"
       disabled={!verdictAnswer.trim() || verdictSubmitted}
       onClick={() => {
+        const report = verdictAnswer.trim()
+        const hasEnoughDetail = report.length >= 80
+        const evidenceReferences = ['E-01', 'E-02', 'E-03'].filter(id =>
+          report.toUpperCase().includes(id)
+        )
+        const hasReasoning = /because|therefore|suggests|indicates|可能|uncertain|cannot confirm|not enough|however|可能性/i.test(report)
+
+        const evidencePoints = Math.min(inspectedEvidence.length, 3) * 10
+        const emailPoints = emailInspected ? 20 : 0
+        const connectionPoints = connections.length > 0 ? 20 : 0
+        const reportLengthPoints = hasEnoughDetail ? 10 : 0
+        const referencePoints = evidenceReferences.length > 0 ? 10 : 0
+        const reasoningPoints = hasReasoning ? 10 : 0
+        const total = Math.min(100, evidencePoints + emailPoints + connectionPoints +
+          reportLengthPoints + referencePoints + reasoningPoints)
+
+        const feedback = []
+        if (inspectedEvidence.length === 3) feedback.push('You inspected all three evidence records.')
+        else feedback.push(`You inspected ${inspectedEvidence.length} of 3 evidence records. Review the remaining evidence in your next investigation.`)
+        if (emailInspected) feedback.push('You completed the email forensic inspection.')
+        else feedback.push('The recovered email was not marked as inspected.')
+        if (connections.length > 0) feedback.push(`You established ${connections.length} evidence connection${connections.length === 1 ? '' : 's'}.`)
+        else feedback.push('No evidence connections were recorded. Compare the timestamps and events.')
+        if (hasEnoughDetail && evidenceReferences.length > 0 && hasReasoning) {
+          feedback.push('Your report includes detail, evidence references, and reasoning.')
+        } else {
+          feedback.push('To strengthen your report, explain your reasoning, refer to an evidence ID (such as E-01), and describe what remains uncertain.')
+        }
+
+        setScore(total)
+        setScoreBreakdown({
+          evidence: evidencePoints,
+          email: emailPoints,
+          connections: connectionPoints,
+          report: reportLengthPoints + referencePoints + reasoningPoints
+        })
+        setReportFeedback(feedback)
         setVerdictSubmitted(true)
         setCaseClosed(true)
-        setScore(prev => prev + 10)
       }}
     >
       GENERATE FINAL REPORT ↗
@@ -434,10 +483,27 @@ function connectEvidence(id) {
       <div className="verdict-feedback">
         <strong>INVESTIGATION REPORT COMPLETED ✓</strong>
         <p>{verdictAnswer}</p>
+        <div className="investigator-results">
+          <div className="investigator-total">
+            <span>FINAL INVESTIGATION SCORE</span>
+            <strong>{score}<small> / 100</small></strong>
+          </div>
+          <div className="score-breakdown">
+            <div><span>Evidence inspection</span><strong>{scoreBreakdown.evidence} / 30</strong></div>
+            <div><span>Email forensics</span><strong>{scoreBreakdown.email} / 20</strong></div>
+            <div><span>Evidence connections</span><strong>{scoreBreakdown.connections} / 20</strong></div>
+            <div><span>Final report quality</span><strong>{scoreBreakdown.report} / 30</strong></div>
+          </div>
+          <div className="investigator-feedback">
+            <strong>INVESTIGATOR FEEDBACK</strong>
+            {reportFeedback.map((item, index) => (
+              <p key={index}>• {item}</p>
+            ))}
+          </div>
+        </div>
         <p>
-          Your report has been recorded in this session.
-          Findings should be treated as preliminary until
-          independently verified.
+          This is a rule-based training score based on actions and report elements,
+          not an AI assessment. Findings remain preliminary until independently verified.
         </p>
       </div>
     )}
