@@ -1,16 +1,40 @@
-# React + Vite
+# THE UNSOLVED FILES
+### An Interactive Digital Forensics Simulator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**The Unsolved Files** is a fictional digital forensics investigation experience built with React. It allows users to explore a simulated cybersecurity incident, examine digital evidence, connect investigation records, reconstruct an incident timeline, and prepare an investigator report.
 
-Currently, two official plugins are available:
+The goal is to make cybersecurity investigation concepts more engaging through an interactive, case-based experience.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Project Overview
 
-## React Compiler
+In Case #001 — *The Midnight Breach*, users investigate a fictional security incident involving NovaTech Systems.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Instead of simply reading about a cybersecurity incident, users explore the available evidence and document their findings like digital investigators.
 
-## Expanding the ESLint configuration
+## Key Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Interactive Case File:** Explore a fictional cybersecurity investigation.
+- **Evidence Viewer:** Examine recovered emails, access logs, and system alerts.
+- **Email Forensics:** Review suspicious email indicators and record observations.
+- **Evidence Connection Board:** Establish connections between evidence records.
+- **Incident Timeline:** Review the sequence of recorded events.
+- **Investigator Report:** Document findings and generate a final investigation report.
+- **Dynamic Archive Index:** Track investigation progress.
+
+## Technologies Used
+
+- React
+- JavaScript
+- HTML5
+- CSS3
+- Vite
+- Git and GitHub
+
+## Getting Started
+
+Follow these steps to run the project locally.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/santhoshika310
