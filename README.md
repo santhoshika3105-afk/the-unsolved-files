@@ -20,6 +20,17 @@ Instead of simply reading about a cybersecurity incident, users explore the avai
 - **Incident Timeline:** Review the sequence of recorded events.
 - **Investigator Report:** Document findings and generate a final investigation report.
 - **Dynamic Archive Index:** Track investigation progress.
+## Project Screenshots
+
+### 1. Evidence Investigation
+![Evidence Investigation](<screenshot/evidence.png.png>)
+
+### 2. Email Forensics
+![Email Forensics](<screenshot/email-forensic.png.png>)
+
+### 3. Final Investigator Report
+![Final Investigator Report](<screenshot/final report.png.png>)
+
 
 ## Technologies Used
 
